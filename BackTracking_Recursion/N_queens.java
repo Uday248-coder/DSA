@@ -54,3 +54,57 @@ class Main {
         queener(b,0);
     }
 }
+//-------------------------------
+// after so long. 
+// CORRECTED VERSION
+import java.util.*;
+class Main{
+    static int solution_number=0;
+    static boolean isSafe(boolean b[][], int row, int col, int n){
+        for(int r=row-1; r>=0 ;r--){
+            if(b[r][col])
+                return false;
+        }
+        
+        for(int r=row-1, c=col-1 ; r>=0 && c>=0; r--, c--){
+            if(b[r][c])
+                return false;
+        }
+        for(int r=row-1, c=col+1; r>=0 && c<n; r--, c++){
+            if(b[r][c])
+                return false;
+        }
+        return true;
+    }
+    static void solve(boolean b[][], int r, int n){
+        if(r==n){
+            solution_number++;
+            System.out.println("Solution "+solution_number+" :");
+            for(int i=0;i<n;i++){
+                for(int j=0;j<n;j++){
+                    if(b[i][j])
+                        System.out.print(" Q ");
+                    else
+                        System.out.print(" ~ ");
+                }
+                System.out.println();
+            }
+            return;
+        }
+        
+        for(int c=0;c<n;c++){
+            if(isSafe(b,r,c,n)){
+                b[r][c]=true;
+                solve(b, r+1, n);
+                b[r][c]=false;
+            }
+        }
+    }
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        System.out.print("Enter Size of Board: ");
+        int n = sc.nextInt();
+        boolean b[][] = new boolean[n][n];
+        solve(b, 0, n);
+    }
+}
