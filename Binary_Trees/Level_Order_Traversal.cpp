@@ -44,4 +44,31 @@ class Solution {
         }
         return ans;
     }
+
+    void buildFromLevelOrder(Node* &root){
+      queue<Node*> q;
+      cout << "Enter root node's data:" ;
+      int data;
+      cin >> data;
+      root = new Node(data);
+      q.push(root);
+      while(!q.empty()){
+        Node* temp = q.front();
+        q.pop();
+        cout << "Enter Left Node for:" << temp->data<<endl;
+        int l;
+        cin >> l;
+        if(l!=-1){
+          temp->left = new Node(l);
+          q.push(temp->left);
+        }
+        cout << "Enter Right Node for:" << temp->data<<endl;
+        int r;
+        cin >> r;
+        if(r!=-1){
+          temp->right = new Node(r);
+          q.push(temp->right);
+        }
+      }
+    }
 };
