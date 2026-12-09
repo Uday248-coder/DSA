@@ -1,6 +1,6 @@
 //https://www.geeksforgeeks.org/problems/right-view-of-binary-tree/1
+//https://leetcode.com/problems/binary-tree-right-side-view/
 
-// Dont know if its optimal but used the same technique as left view
 
 /*
 Definition for Node
