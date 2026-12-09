@@ -3,7 +3,6 @@
 // Time Complexity: O(N)
 // Space Complexity: O(N)
 
-//Brute-Force wrong currently
 /* Structure of binary tree Node 
 class Node {
   public:
@@ -19,20 +18,17 @@ class Node {
 
 class Solution {
   public:
-    int treeheight(Node* root){
+    int func(Node* root, int& maxi){
         if(!root)
             return 0;
-        int l = treeheight(root->left);
-        int r = treeheight(root->right);
-        if(root->left)
-            l+=1;
-        if(root->right)
-            r+=1;
-        return l+r;
+        int lh = func(root->left, maxi);
+        int rh = func(root->right, maxi);
+        maxi = max(maxi, lh+rh);
+        return 1 + max(lh,rh);
     }
     int diameter(Node* root) {
-        if(!root)
-            return 0;
-        return  max(max(diameter(root->left), diameter(root->right)), treeheight(root));
+        int m=0;
+        func(root,m);
+        return m;
     }
 };
