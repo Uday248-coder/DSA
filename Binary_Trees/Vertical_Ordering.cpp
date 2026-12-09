@@ -1,6 +1,8 @@
 //https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/
 
-// ITs wrong in the layput phase somhow..
+// Time Complexity : O(N^2)
+// Space Complexity : O(N^2)
+
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -18,26 +20,39 @@ public:
         vector<vector<int>> ans;
         if(!root)
             return ans; 
-        queue<pair<int, TreeNode*>> q;
-        map<int, vector<TreeNode*>> col;
+        queue<pair<int, TreeNode*>> q;    
+        map<int, vector<int>> col;
+
         q.push({0, root});
+
         while(!q.empty()){
-            auto [key,val] = q.front();
-            q.pop();
-            col[key].push_back(val);
-            if(val->left){
-                q.push({key-1, val->left});
+            int size = q.size();
+            map<int, vector<int>> levelMap;
+
+            for(int i=0;i<size;i++){
+                auto [key,val] = q.front();
+                q.pop();
+
+                levelMap[key].push_back(val->val);
+                if(val->left)
+                    q.push({key-1, val->left});
+                if(val->right)
+                    q.push({key+1, val->right});
             }
-            if(val->right){
-                q.push({key+1, val->right});
+            
+            for(auto& [ind, node]: levelMap){
+                sort(node.begin(), node.end());
+                col[ind].insert(col[ind].end(), node.begin(), node.end());
             }
         }
-        for(const auto& [key, value]: col){
+
+
+
+        for(auto& [key, value]: col){
             vector<int> l;
-            for(TreeNode* n: value){
-                l.push_back(n->val);
+            for(int n: value){
+                l.push_back(n);
             }
-            sort(l.begin(),l.end());
             ans.push_back(l);
         }
         return ans; 
