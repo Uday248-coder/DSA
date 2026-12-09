@@ -1,7 +1,9 @@
 //https://www.geeksforgeeks.org/problems/check-for-balanced-tree/1
 
-//crrently faults.
 
+
+
+//works!!!
 /* Structure of binary tree node
 class Node {
   public:
@@ -17,7 +19,7 @@ class Node {
 
 class Solution {
   public:
-    int heightdiff(Node* root, int maxi){
+    int heightdiff(Node* root, int& maxi){
         if(!root)
             return 0;
         int left = heightdiff(root->left, maxi);
