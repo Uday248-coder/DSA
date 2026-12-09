@@ -1,7 +1,7 @@
 //https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/
 
-// Time Complexity : O(N^2)
-// Space Complexity : O(N^2)
+// Time Complexity : O(N LogN)
+// Space Complexity : O(N)
 
 /**
  * Definition for a binary tree node.
