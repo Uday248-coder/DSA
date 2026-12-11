@@ -1,6 +1,6 @@
 //https://www.geeksforgeeks.org/problems/check-mirror-in-n-ary-tree1528/1
 
-// Wrong Brute-force approach. Doesn't work yet 
+// fixed Brute-Force.
 
 class Solution {
   public:
@@ -14,11 +14,9 @@ class Solution {
             tree2[t2[i*2]].push_back(t2[(i*2)+1]);
         }
         for(auto& [par, children]: tree1){
-            int n=children.size();
-            for(int i=0;i<n;i++){
-                if(children[n-i-1] != tree2[par][i])
-                    return false;
-            }
+            reverse(tree2[par].begin(), tree2[par].end());
+            if(children != tree2[par])
+                return false;
         }
         return true;
     }
