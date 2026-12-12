@@ -1,7 +1,9 @@
 //https://www.geeksforgeeks.org/problems/check-if-tree-is-isomorphic/1
 
-// Faulty implementation
+// Time Complexity: O(N)
+// Space Complexity: O(N)
 
+// Corrected
 /* Definition for Node
 class Node {
   public:
@@ -21,18 +23,11 @@ class Solution {
     bool isIsomorphic(Node *root1, Node *root2) {
         if(!root1 && !root2)
             return true;
-        if((!root1 || !root2 ) || (!root1->left != !root2->left) || (!root1->right != !root2->right))
+        if((!root1 || !root2) || (root1->data != root2->data))
             return false;
-        vector<int> a;
-        vector<int> b;
-        if(root1->data != root2->data)
-            return false;
-        a.push_back(root1->left->data);
-        a.push_back(root1->right->data);
-        b.push_back(root2->left->data);
-        b.push_back(root2->right->data);
-        sort(a.begin(),a.end());
-        sort(b.begin(),b.end());
-        return (a==b) && isIsomorphic(root1->left, root2->left) && isIsomorphic(root1->right, root2->right);
+        if( (isIsomorphic(root1->left, root2->left) && isIsomorphic(root1->right, root2->right)) || (isIsomorphic(root1->left, root2->right) && isIsomorphic(root1->right, root2->left)) ){
+            return true;
+        }
+        return false;
     }
 };
