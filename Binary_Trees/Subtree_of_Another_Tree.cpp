@@ -1,5 +1,8 @@
 //https://leetcode.com/problems/subtree-of-another-tree/
 
+// Time Complexity: O(N*m)
+// Space Complexity: O(h)
+
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -30,8 +33,8 @@ public:
             else
                 return false;
         }
-        if(root->val == subRoot->val){
-            return isSame(root,subRoot);
+        if((root->val == subRoot->val) && isSame(root,subRoot)){
+            return true;
         }
         return isSubtree(root->left,subRoot) || isSubtree(root->right, subRoot);
     }
