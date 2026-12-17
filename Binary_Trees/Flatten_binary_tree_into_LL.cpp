@@ -1,6 +1,15 @@
 //https://leetcode.com/problems/flatten-binary-tree-to-linked-list/
 
-// i know i am unable to build the logic for the root readjustment... i am trying to build it as i traverse it in Preorder.. must be failing in the left and right's null checks..
+// Time Complexity: O(N*2)
+// Space Complexity: O(N)
+
+// the error was sweet and has been fixed.. dont know if i am optimally doing it but yeah
+// earlier we were updating left->right = right ;; but it so might be that left already had some node on right like
+/*
+    ex- left = 2 -> 3
+        right = 5
+        left->right = right ==> 2->5 {3 would have been overwritten where as the actual modification need was 2-> 3-> 5}
+*/
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -24,7 +33,10 @@ public:
         root->left = NULL;
         if(left){
             root->right = left;
-            left->right = right;
+            TreeNode* temp = left;
+            while(temp->right)
+                temp=temp->right;
+            temp->right = right;
         }else{
             root->right = right;
         }
